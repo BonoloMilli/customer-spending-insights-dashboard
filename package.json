@@ -1,0 +1,29 @@
+{
+  "name": "finance-dashboard",
+  "version": "1.0.0",
+  "description": "Customer Spending Insights Dashboard - A production-grade financial analytics application",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "http-server src -p 8080",
+    "dev": "http-server src -p 8080 -o",
+    "docker:build": "docker build -t finance-dashboard .",
+    "docker:run": "docker run -d -p 8080:80 --name finance-dashboard finance-dashboard",
+    "docker:stop": "docker stop finance-dashboard",
+    "docker:remove": "docker rm finance-dashboard"
+  },
+  "keywords": [
+    "finance",
+    "dashboard",
+    "analytics",
+    "spending",
+    "insights"
+  ],
+  "author": "Tlotliso Mpeoa",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

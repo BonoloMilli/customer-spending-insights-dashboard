@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Insights | Tlotliso</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+
+    <!-- Mobile Bottom Navigation (Only visible on mobile) -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="mobile-nav-item active" data-target="dashboard-view">
+            <i class="fa-solid fa-braille"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-target="transactions-view">
+            <i class="fa-regular fa-address-card"></i>
+            <span>Transactions</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-target="settings-view">
+            <i class="fa-solid fa-gears"></i>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar p-5 d-flex flex-column">
+    <div class="logo mb-5">
+        <img src="/src/imgs/capitec-logo.svg" alt="Logo" class="logo-img">
+    </div>
+    
+    <div class="nav-group ">
+        <small class="text-uppercase text-muted fw-normal ad mb-3 d-block px-3">Main Menu</small>
+        <nav class="d-flex flex-column gap-2">
+            <a href="#" class="nav-link active" data-target="dashboard-view">
+                <i class="fa-solid fa-braille"></i> <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link" data-target="transactions-view">
+                <i class="fa-regular fa-address-card"></i> <span>Transactions</span>
+            </a>
+            <a href="#" class="nav-link" data-target="settings-view">
+                <i class="fa-solid fa-gears"></i> <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+</aside>
+
+        <main class="main-content">
+            <header class="d-flex align-items-center">
+                <div class="header-text ms-3">
+                    <h1 id="header-title" class="fs-3 fw-normal">Dashboard</h1>
+                    <p id="header-subtitle" class="subtitle fw-light small">Here is your financial overview for today.</p>
+                </div>
+                <div class="user-profile position-relative me-3">
+                    <button id="profile-btn" class="btn d-flex align-items-center gap-3 py-2 px-4 justify-content-center" type="button">
+                     
+                        <p class="small mt-3">Tlotliso Mpeoa</p>
+                        <img id="user-avatar" src="/src/imgs/Thando_11zon.webp" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                        
+                    </button>
+                    <div id="profile-dropdown" class="dropdown-menu position-absolute end-0 mt-2" style="display: none;">
+                        <a class="dropdown-item text-white small" href="#">My Profile</a>
+                        <a class="dropdown-item text-white small" href="#">Account Settings</a>
+                        <a class="dropdown-item text-white small" href="#">Preferences</a>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item text-white small" href="#">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <div id="dashboard-view" class="view active-view">
+                
+                <!-- Period Selector -->
+                <div class="period-selector mb-4 d-flex gap-3 ms-3">
+                    <span class="period-text" data-period="7d">7 Days</span>
+                    <span class="period-text active-period" data-period="30d">30 Days</span>
+                    <span class="period-text" data-period="90d">90 Days</span>
+                    <span class="period-text" data-period="1y">1 Year</span>
+                </div>
+
+                <!-- Spending Summary Cards -->
+                <section class="stats-row d-flex gap-2 mb-2">
+                    <div class="hero-stats-card col-9 position-relative">
+                        <img src="/src/imgs/hero.png" alt="Hero" class="hero-overflow-img">
+                        
+                        <div class="hero-overlay d-flex flex-column justify-content-between p-4">
+                            <div class="hero-text">
+                                <h3 class="text-dark fs-4 fw-normal">Financial Overview</h3>
+                                <p class="text-dark small fw-light">Your performance metrics at a glance</p>
+                                <button class="btn btn-dark border-none button-2 mt-3">View Details</button>
+                            </div>
+                            <div class="glass-metrics d-flex justify-content-around w-100">
+                                <div class="metric-item text-center">
+                                    <span class="label text-uppercase text-dark">Total Spent</span>
+                                    <h4 id="total-spent" class="fw-normal text-dark label-2">R4,250.75</h4>
+                                    <div class="progress-line"></div>
+                                </div>
+                                <div class="metric-item text-center">
+                                    <span class="label text-uppercase text-dark">Transactions</span>
+                                    <h4 id="transaction-count" class="fw-normal text-dark label-2">47</h4>
+                                    <div class="progress-line"></div>
+                                </div>
+                                <div class="metric-item text-center">
+                                    <span class="label text-uppercase text-dark">Avg Transaction</span>
+                                    <h4 id="avg-transaction" class="fw-normal text-dark label-2">R90.44</h4>
+                                    <div class="progress-line green"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card savings-card col-3 p-4">
+                        <div class="d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <h3 class="text-dark fs-5 fw-normal text-start mb-3">Spending Goals</h3>
+                                <div id="goals-carousel" class="goals-list">
+                                    <!-- Goals will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Grid -->
+                <section class="charts-grid">
+                    <div class="card big-chart">
+                        <h3 class="text-dark fs-6 fw-normal">Spending Trend (6 Months)</h3>
+                        <div class="chart-container mt-5">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card small-chart">
+                        <h3 class="text-dark fs-6 fw-normal text-center">Spending by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Spending Goals Section -->
+                <section class="mt-4 d-none">
+                    <h4 class="text-dark fw-normal mb-3">Spending Goals</h4>
+                    <div id="goals-container" class="row gap-2">
+                        <!-- Goals will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Recent Transactions Section -->
+                <section class="mt-4">
+                    
+                    <div class="card py-3 px-5">
+                        <h4 class="text-dark fs-5 fw-normal mb-2 mt-3">Recent Transactions</h4>
+                        <div id="recent-transactions" class="transaction-list">
+                            <!-- Transactions will be populated here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="transactions-view" class="view hidden-view">
+                
+                <!-- Category Filter -->
+                <div class="mb-4 ms-4">
+                    <label for="category-filter" class="form-label">Filter by Category:</label>
+                    <select id="category-filter" class="form-select">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <!-- Transactions List -->
+                <div class="card py-3 px-5 transactions-card">
+                    <h4 class="text-dark fs-5 fw-normal mb-2 mt-3">All Transactions</h4>
+                    <div id="transactions-tbody" class="transaction-list">
+                        <!-- Transactions will be populated here -->
+                    </div>
+                    <nav id="pagination-nav" class="mt-3" style="display: none;">
+                        <ul class="pagination">
+                            <li class="page-item"><a class="page-link" href="#" id="prev-page">Previous</a></li>
+                            <li class="page-item"><span class="page-link" id="page-info">Page 1</span></li>
+                            <li class="page-item"><a class="page-link" href="#" id="next-page">Next</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div id="settings-view" class="view hidden-view">
+                <div class="row setting">
+                    <div class="col-md-6">
+                        <div class="card p-4 mb-4">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" value="Tlotliso Mpeoa">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" value="tlotliso@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" value="+27 123 456 7890">
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card p-4 mb-4 ms-2">
+                            <h5 class="mb-3">Preferences</h5>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notifications" checked>
+                                    <label class="form-check-label" for="notifications">
+                                        Enable Email Notifications
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="sms-alerts" checked>
+                                    <label class="form-check-label" for="sms-alerts">
+                                        SMS Transaction Alerts
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="currency" class="form-label">Preferred Currency</label>
+                                <select class="form-select" id="currency">
+                                    <option selected>South African Rand (R)</option>
+                                    <option>US Dollar ($)</option>
+                                    <option>Euro (€)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module">
+        import { initTrendChart, initCategoryChart } from '/src/js/charts.js';
+        import { api, categories } from '/src/js/api.js';
+
+        // Initialize Dashboard Data
+        let currentPeriod = '30d';
+        let currentTransactionPage = 0;
+        const transactionsPerPage = 10;
+
+        // Load dashboard data on page load
+        async function loadDashboardData(period = '30d') {
+            try {
+                const [summary, categoryData, goals, recentTxns] = await Promise.all([
+                    api.getSpendingSummary(period),
+                    api.getSpendingByCategory(),
+                    api.getSpendingGoals(),
+                    api.getTransactions(5)
+                ]);
+
+                updateSummaryCards(summary);
+                updateTopGoal(goals.goals);
+                updateGoalsDisplay(goals.goals);
+                updateRecentTransactions(recentTxns.transactions);
+                
+                // Reinitialize charts with new data
+                await initTrendChart();
+                await initCategoryChart();
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        function updateSummaryCards(summary) {
+            // Animate total spent
+            animateValue(
+                document.getElementById('total-spent'),
+                parseFloat(document.getElementById('total-spent').textContent.replace('R', '')),
+                summary.totalSpent,
+                1000,
+                (value) => `R${value.toFixed(2)}`
+            );
+            
+            // Animate transaction count
+            animateValue(
+                document.getElementById('transaction-count'),
+                parseInt(document.getElementById('transaction-count').textContent),
+                summary.transactionCount,
+                1000,
+                (value) => Math.round(value).toString()
+            );
+            
+            // Animate average transaction
+            animateValue(
+                document.getElementById('avg-transaction'),
+                parseFloat(document.getElementById('avg-transaction').textContent.replace('R', '')),
+                summary.averageTransaction,
+                1000,
+                (value) => `R${value.toFixed(2)}`
+            );
+        }
+
+        // Helper function to animate number changes
+        function animateValue(element, start, end, duration, formatter) {
+            const range = end - start;
+            const increment = range / (duration / 16); // Update every 16ms (60fps)
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    element.textContent = formatter(end);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = formatter(current);
+                }
+            }, 16);
+        }
+
+        function updateTopGoal(goals) {
+            if (goals.length === 0) return;
+            
+            const carousel = document.getElementById('goals-carousel');
+            
+            // Display first 3 goals
+            carousel.innerHTML = goals.slice(0, 2).map((goal, index) => {
+                const statusClass = goal.status === 'on_track' ? 'success' : 'danger';
+                const statusBgClass = goal.status === 'on_track' ? 'bg-success' : 'bg-danger';
+                const progressBarColor = goal.status === 'on_track' ? 'bg-success' : 'bg-danger';
+                
+                return `
+                    <div class="goal-item mb-2 p-1 rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="fw-normal mb-1 small">${goal.category}</h6>
+                                <small class="text-muted">R${goal.currentSpent.toFixed(2)} of R${goal.monthlyBudget.toFixed(2)}</small>
+                            </div>
+                            <span class="badge text-${statusClass}" style="font-size: 0.50rem; background: transparent; border: 1px solid currentColor;">${goal.status === 'on_track' ? 'OK' : 'Alert'}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <small class="text-muted">${goal.percentageUsed.toFixed(0)}%</small>
+                            <small class="text-muted">${goal.daysRemaining} days left</small>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateGoalsDisplay(goals) {
+            const container = document.getElementById('goals-container');
+            container.innerHTML = goals.map(goal => {
+                const statusClass = goal.status === 'on_track' ? 'success' : 'warning';
+                return `
+                    <div class="col-md-6">
+                        <div class="card p-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h6 class="fw-normal">${goal.category}</h6>
+                                <span class="badge bg-${statusClass}">${goal.status === 'on_track' ? 'On Track' : 'Warning'}</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 8px;">
+                                <div class="progress-bar bg-${statusClass}" style="width: ${goal.percentageUsed}%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between small">
+                                <span>R${goal.currentSpent.toFixed(2)} of R${goal.monthlyBudget.toFixed(2)}</span>
+                                <span>${goal.daysRemaining} days left</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateRecentTransactions(transactions) {
+            const container = document.getElementById('recent-transactions');
+            container.innerHTML = transactions.map(txn => {
+                const date = new Date(txn.date);
+                const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                return `
+                    <div class="transaction-item d-flex justify-content-between align-items-center py-3 border-bottom">
+                        <div class="d-flex align-items-center gap-3">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: ${txn.categoryColor}20; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-${txn.icon}" style="color: ${txn.categoryColor}"></i>
+                            </div>
+                            <div>
+                                <p class="mb-0 small fw-500">${txn.merchant}</p>
+                                <p class="mb-0 text-muted small">${txn.category}</p>
+                                <p class="mb-0 text-muted small fs-6">${dateStr}</p>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <p class="mb-0 fw-500 small">-R${txn.amount.toFixed(2)}</p>
+                            <p class="mb-0 text-muted small">${txn.paymentMethod}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Period selector functionality
+        document.querySelectorAll('.period-selector .period-text').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                document.querySelectorAll('.period-selector .period-text').forEach(b => b.classList.remove('active-period'));
+                btn.classList.add('active-period');
+                currentPeriod = btn.getAttribute('data-period');
+                await loadDashboardData(currentPeriod);
+            });
+        });
+
+        // Load transactions page
+        async function loadTransactionsPage(category = null, page = 0) {
+            try {
+                const result = await api.getTransactions(transactionsPerPage, page * transactionsPerPage, category);
+                const tbody = document.getElementById('transactions-tbody');
+                
+                tbody.innerHTML = result.transactions.map(txn => {
+                    const date = new Date(txn.date);
+                    const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    return `
+                        <div class="transaction-item d-flex justify-content-between align-items-center py-3 border-bottom">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: ${txn.categoryColor}20; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-${txn.icon}" style="color: ${txn.categoryColor}"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 small fw-500">${txn.merchant}</p>
+                                    <p class="mb-0 text-muted small">${txn.category}</p>
+                                    <p class="mb-0 text-muted small fs-6">${dateStr}</p>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="mb-0 fw-500 small">-R${txn.amount.toFixed(2)}</p>
+                                <p class="mb-0 text-muted small">${txn.paymentMethod}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Update pagination
+                const paginationNav = document.getElementById('pagination-nav');
+                const pageInfo = document.getElementById('page-info');
+                const prevBtn = document.getElementById('prev-page');
+                const nextBtn = document.getElementById('next-page');
+
+                if (result.pagination.total > transactionsPerPage) {
+                    paginationNav.style.display = 'block';
+                    pageInfo.textContent = `Page ${page + 1}`;
+                    prevBtn.parentElement.classList.toggle('disabled', page === 0);
+                    nextBtn.parentElement.classList.toggle('disabled', !result.pagination.hasMore);
+                }
+
+                currentTransactionPage = page;
+            } catch (error) {
+                console.error('Error loading transactions:', error);
+            }
+        }
+
+        // Populate category filter
+        async function initCategoryFilter() {
+            const filterSelect = document.getElementById('category-filter');
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat.name;
+                option.textContent = cat.name;
+                filterSelect.appendChild(option);
+            });
+
+            filterSelect.addEventListener('change', async (e) => {
+                const selectedCategory = e.target.value || null;
+                currentTransactionPage = 0;
+                await loadTransactionsPage(selectedCategory, 0);
+            });
+        }
+
+        // Pagination handlers
+        document.getElementById('prev-page')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentTransactionPage > 0) {
+                const selectedCategory = document.getElementById('category-filter').value || null;
+                loadTransactionsPage(selectedCategory, currentTransactionPage - 1);
+            }
+        });
+
+        document.getElementById('next-page')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const selectedCategory = document.getElementById('category-filter').value || null;
+            loadTransactionsPage(selectedCategory, currentTransactionPage + 1);
+        });
+
+        // Initialize on page load
+        async function initializeApp() {
+            try {
+                // Load customer profile
+                const profile = await api.getCustomerProfile();
+                document.querySelector('.small.mt-3').textContent = profile.name;
+                
+                // Load dashboard data
+                await loadDashboardData();
+                
+                // Load transactions
+                await loadTransactionsPage();
+                
+                // Initialize filters
+                await initCategoryFilter();
+            } catch (error) {
+                console.error('Error initializing app:', error);
+            }
+        }
+
+        // Start the app when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+    </script>
+    <script>
+        // Profile dropdown functionality
+        const profileBtn = document.getElementById('profile-btn');
+        const profileDropdown = document.getElementById('profile-dropdown');
+
+        profileBtn.addEventListener('click', () => {
+            profileDropdown.style.display = profileDropdown.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.user-profile')) {
+                profileDropdown.style.display = 'none';
+            }
+        });
+
+        // Sidebar navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-item');
+        const views = document.querySelectorAll('.view');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+
+        const pageData = {
+            'dashboard-view': {
+                title: 'Dashboard',
+                subtitle: 'Here is your financial overview for today.'
+            },
+            'transactions-view': {
+                title: 'Transactions',
+                subtitle: 'View and manage your transaction history.'
+            },
+            'settings-view': {
+                title: 'Settings',
+                subtitle: 'Manage your account preferences and security.'
+            }
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Get the target view from data-target attribute
+                const targetView = link.getAttribute('data-target');
+
+                // Remove active class from all nav links (both desktop and mobile)
+                document.querySelectorAll('.nav-link, .mobile-nav-item').forEach(l => l.classList.remove('active'));
+
+                // Add active class to clicked link
+                link.classList.add('active');
+
+                // Hide all views
+                views.forEach(view => {
+                    view.classList.remove('active-view');
+                    view.classList.add('hidden-view');
+                });
+
+                // Show selected view
+                const selectedView = document.getElementById(targetView);
+                if (selectedView) {
+                    selectedView.classList.remove('hidden-view');
+                    selectedView.classList.add('active-view');
+                }
+
+                // Update header text
+                if (pageData[targetView]) {
+                    headerTitle.textContent = pageData[targetView].title;
+                    headerSubtitle.textContent = pageData[targetView].subtitle;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
